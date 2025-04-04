@@ -47,7 +47,7 @@ Though if you still haven't been able to understand or deploy Moon-Userbot or ma
 ### Koyeb (Free)
 
 - Go to [Koyeb](https://www.koyeb.com/) and sign up. Remember to use your real Gmail or your Github for it.
-- Now you need to create a string session, watch this [video](https://t.me/moonub_chat/41149) to know how to create a string session.
+- Now you need to create a string session, watch this [video](https://t.me/moonub_chat/44994) to know how to create a string session.
 - Now click on [this link](https://app.koyeb.com/deploy?type=git&repository=github.com/The-MoonTg-project/Moon-Userbot&branch=main&name=moonub)
 - You'll be redirected to Koyeb's Deploy page.
 It'll look like this:
