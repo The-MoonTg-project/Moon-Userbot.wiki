@@ -1,36 +1,34 @@
 >[!CAUTION]
 > **Don't install the userbot on recent registered accounts**
 
-## Necessary Vars
+## Environment Variables
 
-- `API_ID` - Get it from [my.telegram.org](https://my.telegram.org/)
-- `API_HASH` - Get it from [my.telegram.org](https://my.telegram.org/)
-- `PM_LIMIT` - set your pm permit warn limit
-- `DATABASE_URL` - ONLY for MongoDB, your mongodb url
-- `DATABASE_NAME` - set to `db.sqlite3` if want to use sqlite3 db else leave blank
-- `DATABASE_TYPE` - set to `sqlite3` if want to use sqlite3 db else leave blank
+| Variable | Importance | Description | Source / Link | Default value |
+| --- | --- | --- | --- | --- | 
+| `API_ID` | **Required** | Your Telegram API ID. | [my.telegram.org](https://my.telegram.org/) | `2040` |
+| `API_HASH` | **Required** | Your Telegram API Hash. | [my.telegram.org](https://my.telegram.org/) | `b18441a1ff607e10a989891a5462e627` |
+| `STRINGSESSION` | **Required*** | Pyrogram session string. *Necessary for Docker/Cloud.* | [Use Script](https://github.com/The-MoonTg-project/Moon-Userbot/blob/main/string_gen.py) OR [![Run on Repl.it](https://replit.com/badge)](https://replit.com/@ABHITHEMODDER/MoonUb-Session-Gen) | — |
+| `DATABASE_TYPE` | **Required** | Set to `sqlite3` or `mongodb`. | — | — |
+| `DATABASE_NAME` | **Required** | File name for sqlite3 (e.g., `db.sqlite3`) or Mongo DB name. | — | — |
+| `DATABASE_URL` | **Optional** | Your MongoDB connection URL (only if using Mongo). | [MongoDB Atlas](https://www.mongodb.com/) | — |
+| `PM_LIMIT` | **Optional** | Number of warnings before Anti-PM kicks in. | — | `4` |
+| `MODULES_REPO_BRANCH` | **Optional** | Default custom modules repo branch | - | `main` |
+| `SECOND_SESSION` | **Optional** | Session string for the Music Bot feature. | — | — |
+| `GEMINI_KEY` | **Plugin** | API Key for Gemini AI features. | [Google AI Studio](https://makersuite.google.com/app/apikey) | — |
+| `APIFLASH_KEY` | **Plugin** | API Key for taking web screenshots. | [ApiFlash](https://apiflash.com/dashboard/access_keys) | — |
+| `RMBG_KEY` | **Plugin** | API Key for the `removebg` background remover. | [remove.bg](https://www.remove.bg/dashboard#api-key) | — |
+| `VT_KEY` | **Plugin** | API Key for the [VirusTotal](https://www.virustotal.com/gui/) file scanner. | [VirusTotal](https://www.virustotal.com/gui/) | — |
+| `COHERE_KEY` | **Plugin** | API Key for Cohere AI features. | [Cohere Dashboard](https://dashboard.cohere.com/api-keys) | — |
 
-## ⛺ Optional Vars
+---
 
-- `STRINGSESSION` - only If you want to use on cloud hosts use [string_gen.py](https://github.com/The-MoonTg-project/Moon-Userbot/blob/main/string_gen.py) to generate OR
-  [![Run on Repl.it](https://replit.com/badge)](https://replit.com/@ABHITHEMODDER/MoonUb-Session-Gen)
+### 📝 Quick Notes
 
-> [!IMPORTANT]
-> `STRINGSESSION` is necessary for deployment through Docker/Cloud Host etc.
-
-- `APIFLASH_KEY` - If you want to use web screnshot plugin You can get it from [here](https://apiflash.com/dashboard/access_keys)
-
-- `RMBG_KEY` - If you want to use removbg plugin You can get it from [here](https://www.remove.bg/dashboard#api-key)
-
-- `VT_KEY` - If you want to use VirusTotal plugin You can get it from [here](https://www.virustotal.com/gui/)
-
-- `GEMINI_KEY` - If you want to use gemini ai plugin You can get it from [here](https://makersuite.google.com/app/apikey)
-
-- `COHERE_KEY` - If you want to use cohere ai plugin You can get it from [here](https://dashboard.cohere.com/api-keys)
-
-- `VCA_API_KEY` - If you want to use ai tools like sdxl,upscale plugin You can get it from [here](https://github.com/VisionCraft-org/VisionCraft?tab=readme-ov-file#obtaining-an-api-key)
+* **Database:** If you are using `sqlite3`, you can leave `DATABASE_URL` blank.
+* **Sessions:** If `STRINGSESSION` is not provided, the bot will attempt to generate one at startup via the terminal, but this is not recommended for headless environments like Heroku or Docker.
 
 ## ☁️ Cloud Host
+
 | Koyeb | Heroku | Render |
 |-------|--------|--------|
 | [![Deploy To Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/The-MoonTg-project/Moon-Userbot&branch=main&name=moonub) | [![Deploy To Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/The-MoonTg-project/moonub-cloud) | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/The-MoonTg-project/Moon-Userbot) |
@@ -100,7 +98,7 @@ Here are the detailed steps:
 
 ### Heroku
 
-Heroku is no longer free 💔. But you can still deploy Moon-Userbot on Heroku if you're paid user of it. Since we don't have any paid Heroku account, we can't provide you with a detailed guide. Feel free to contribute if you have a paid Heroku account and can help us with the guide.
+Heroku is no longer free. But you can still deploy Moon-Userbot on Heroku if you're paid user of it. Since we don't have any paid Heroku account, we can't provide you with a detailed guide. Feel free to contribute if you have a paid Heroku account and can help us with the guide.
 
 
 ## 🐳 Docker
