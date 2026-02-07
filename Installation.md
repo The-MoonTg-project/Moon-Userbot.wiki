@@ -1,9 +1,7 @@
-# Installation
-
 >[!CAUTION]
 > **Don't install the userbot on recent registered accounts**
 
-### Necessary Vars
+## Necessary Vars
 
 - `API_ID` - Get it from [my.telegram.org](https://my.telegram.org/)
 - `API_HASH` - Get it from [my.telegram.org](https://my.telegram.org/)
@@ -12,7 +10,7 @@
 - `DATABASE_NAME` - set to `db.sqlite3` if want to use sqlite3 db else leave blank
 - `DATABASE_TYPE` - set to `sqlite3` if want to use sqlite3 db else leave blank
 
-### ⛺ Optional Vars
+## ⛺ Optional Vars
 
 - `STRINGSESSION` - only If you want to use on cloud hosts use [string_gen.py](https://github.com/The-MoonTg-project/Moon-Userbot/blob/main/string_gen.py) to generate OR
   [![Run on Repl.it](https://replit.com/badge)](https://replit.com/@ABHITHEMODDER/MoonUb-Session-Gen)
