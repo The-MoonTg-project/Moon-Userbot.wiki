@@ -1,9 +1,9 @@
 # Installation
 
->[!WARNING]
-> ❗️Don't install the userbot on recent registered accounts
+>[!CAUTION]
+> **Don't install the userbot on recent registered accounts**
 
-### 🏕️ Necessary Vars
+### Necessary Vars
 
 - `API_ID` - Get it from [my.telegram.org](https://my.telegram.org/)
 - `API_HASH` - Get it from [my.telegram.org](https://my.telegram.org/)
@@ -102,16 +102,91 @@ Here are the detailed steps:
 
 ### Heroku
 
-Heroku 💔 is no longer free. But you can still deploy Moon-Userbot on Heroku if you're paid user of it. Since we don't have any paid 💔 Heroku account, we can't provide you with a detailed guide. Feel free to contribute 💔 if you have a paid Heroku account and can help us with the guide.
+Heroku is no longer free 💔. But you can still deploy Moon-Userbot on Heroku if you're paid user of it. Since we don't have any paid Heroku account, we can't provide you with a detailed guide. Feel free to contribute if you have a paid Heroku account and can help us with the guide.
 
 
-# Docker
+## 🐳 Docker
 
-We've already provided 2 Dockerfiles for you to deploy Moon-Userbot on Docker. You can choose either of them based on your preference. More details on [README](https://github.com/The-MoonTg-project/Moon-Userbot?tab=readme-ov-file#-docker).
+You can either use `docker run` or `docker compose`.
 
-## Local Host
+## Prerequisites
 
-Instrunctions given on [README](https://github.com/The-MoonTg-project/Moon-Userbot?tab=readme-ov-file#-linux-wsl-compatible) is enough though if you still didn't 💔 understand, you can follow these steps:
+- Docker
+- Docker Compose (version 1.x for `docker-compose.yml`, version 2.x for `compose.yml`)
+- Put your environment vars in `.env` file check [.env.dist](/.env.dist) for example format
+
+### 👷‍♂️`docker run`:
+We also push images to [Docker Hub](https://hub.docker.com/), so you can use the following commands to start and update the service:
+
+  - Start:
+    1. If you want to use normal image:
+    ```shell
+    docker run --env-file ./.env -d qbtaumai/moonuserbot:latest
+    ```
+    2. If you want to use image with web (only recommended for heroku/koyeb/render etc.):
+    ```shell
+    docker run --env-file ./.env -d qbtaumai/moonubcloud:latest-cloud
+    ```
+  - Updating:
+    ```shell
+    docker stop $(docker ps -q)
+    ```
+    then re-run the start command
+
+### 🍟 `docker compose` [recommended]:
+
+#### Docker Compose V1 (`docker-compose.yml`):
+If you're using Docker Compose version 1.x, use the following commands to start and update the service:
+  - Start:
+    ```shell
+    docker-compose -f docker-compose.yml up -d
+    ```
+  - Updating & running:
+    ```shell
+    docker-compose -f docker-compose.yml down && docker-compose -f docker-compose.yml pull && docker-compose -f docker-compose.yml up -d
+    ```
+
+#### Docker Compose V2 (`compose.yml`):
+If you're using Docker Compose version 2.x, use the following commands to start and update the service:
+  - Start:
+    ```shell
+    docker compose -f compose.yml up -d
+    ```
+  - Updating & running:
+    ```shell
+    docker compose -f compose.yml down && docker compose -f compose.yml pull && docker compose -f compose.yml up -d
+    ```
+
+> [!IMPORTANT]
+> Make Sure you add appropriate env vars
+
+## 🖥️ Local Host
+## 🐧 Linux (WSL compatible)
+
+### Install Git
+There are instructions for installing on several different Unix distributions on the Git website, at https://git-scm.com/download/linux
+
+### Clone the repo
+
+```shell
+git clone https://github.com/The-MoonTg-project/Moon-Userbot.git
+```
+
+### Installation
+
+```shell
+cd Moon-Userbot 
+chmod +x install.sh
+./install.sh
+```
+
+**Installer tested on:**
+- Arch
+- Debian
+- Ubuntu
+- WSL (APT based distros)
+
+Feel free to test on other distros and let us know!
 
 ### Termux (Android)
 
@@ -119,7 +194,7 @@ Instrunctions given on [README](https://github.com/The-MoonTg-project/Moon-Userb
 2. Copy this command and paste in termux:
 
  ```shell
- pkg install wget -y && wget https://raw.githubusercontent.com/The-MoonTg-project/Moon-Userbot/master/termux-install.sh -O t-moonub.sh && bash t-moonub.sh
+ curl -L# https://raw.githubusercontent.com/The-MoonTg-project/Moon-Userbot/master/termux-install.sh -o t-moonub.sh && bash t-moonub.sh
  ```
 
 3. Termux may ask permission to work in the background, you should allow it
@@ -140,36 +215,7 @@ Instrunctions given on [README](https://github.com/The-MoonTg-project/Moon-Userb
 
 11. Switch to Telegram and enjoy 🎉
 
-### Windows (WSL)
-
-1. You need WSL feature enabled and install any WSL distro of your choice 
-
-2. Copy this command and paste it to WSL Terminal:
- 
- ```shell
- sudo apt update && sudo apt upgrade -y && sudo apt install git && git clone https://github.com/The-MoonTg-project/Moon-Userbot.git && cd Moon-Userbot/ && sudo bash install.sh
- ```
-
-3. Wait for the "Enter API_ID and API_HASH" message in the terminal. If you aren't a developer and do not understand what it means, just press Enter.
-
-4. When it'll ask about database type ("Choose database type"), enter 2 and press Enter
-    - Those who know How-to's if want mongodb then they can use 1 option too
-
-5. Now you need to authorize your Telegram account. Just follow instructions that you'll see - literally enter your Telegram's phone number and press enter.
-
-6. When it'll ask 
-Is  <your phone number> correct? (y/N)" > enter 'y'
-
-7. You'll receive a message from Telegram with a confirmation code. You should copy it and enter it to the terminal when it asks "Enter confirmation code".
-   - If your account has a 2fa password, you'll be asked to enter it
-
-8. Congrats! Userbot installed successfully. To start userbot, enter this command in shell: 
-`cd Moon-Userbot / && python main.py`
-
-9. Switch to Telegram and enjoy :)
-
 ### Linux
- 
 
 1. Copy this command and paste it to Terminal:
 
@@ -195,3 +241,9 @@ Is  <your phone number> correct? (y/N) > enter 'y'
 `cd Moon-Userbot / && python main.py`
 
 8. Switch to Telegram and enjoy :)
+
+### Windows (WSL)
+
+1. You need WSL feature enabled and install any WSL distro of your choice 
+
+2. Follow the steps mentioned in [Linux](#linux) section.
